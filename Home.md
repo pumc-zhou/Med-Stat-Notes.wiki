@@ -25,12 +25,11 @@ Home
 │   └── Changelog
 ```
 
-
 本手册旨在帮助用户快速掌握 Quarto 的安装、使用与进阶技巧，特别适用于统计、数据科学及多语言集成场景。
 
-## **Getting Started**
+# **Getting Started**
 
-### **Installation**
+## **Installation**
 
 Quarto 支持 Windows、macOS 与 Linux，可通过官网下载或使用包管理器安装。例如：
 
@@ -40,7 +39,7 @@ Quarto 支持 Windows、macOS 与 Linux，可通过官网下载或使用包管�
 
 安装后，可通过终端输入 `quarto check` 检查环境。
 
-### **System Requirements**
+## **System Requirements**
 
 * 操作系统：Windows 10 及以上，macOS Catalina 及以上，主流 Linux 发行版
 * 建议内存：≥ 4GB
@@ -53,7 +52,7 @@ Quarto 支持 Windows、macOS 与 Linux，可通过官网下载或使用包管�
 * SAS ≥ 9.4
 * Stata ≥ 15
 
-### **First Render Example**
+## **First Render Example**
 
 安装完成后，可在终端执行：
 
@@ -66,60 +65,55 @@ quarto render
 也可以新建一个 `.qmd` 文件，内容如下：
 
 ```markdown
-	---
-	title: "Hello Quarto"
-	format: html
-	---
-	```{r}
-	summary(cars)
-	```
+---
+title: "Hello Quarto"
+format: html
+---
+```{r}
+summary(cars)
+```
 ```
 
 再执行 `quarto render`，即可生成 HTML 页面。
 
-## **Usage**
+# **Usage**
 
-### **How to Write QMD**
+## **How to Write QMD**
 
 QMD (Quarto Markdown) 文件是 Quarto 的核心，支持以下特点：
 
-- YAML 区块用于设置文档元信息，如 `title`、`format`
-- 支持 Markdown 语法
-- 支持代码块，语法如：
+* YAML 区块用于设置文档元信息，如 `title`、`format`
+* 支持 Markdown 语法
+* 支持代码块，语法如：
   
-```
-	```{r}
-	summary(cars)
-	```
+```{r}
+summary(cars)
 ```
 
-- 支持多语言内嵌，例如 R、Python、SAS、Stata
-- 可在代码块里设定参数，如 `echo`、`eval`
+* 支持多语言内嵌，例如 R、Python、SAS、Stata
+* 可在代码块里设定参数，如 `echo`、`eval`
 
-
-### **Common Chunk Options**
+## **Common Chunk Options**
 
 在 QMD 中，可对代码块设置多种参数，常用选项包括：
 
-- `echo`：是否显示代码（如 `echo: false`）
-- `eval`：是否执行代码（如 `eval: false`）
-- `warning`、`message`：控制警告与信息输出
-- `results`：控制结果呈现方式，如 `asis`、`hide`
-- `fig-cap`：设置图标题
-- `engine`：指定执行代码的语言，例如 `{stata}`、`{sas}`
+* `echo`：是否显示代码（如 `echo: false`）
+* `eval`：是否执行代码（如 `eval: false`）
+* `warning`、`message`：控制警告与信息输出
+* `results`：控制结果呈现方式，如 `asis`、`hide`
+* `fig-cap`：设置图标题
+* `engine`：指定执行代码的语言，例如 `{stata}`、`{sas}`
 
 例如：
 
-```markdown
-	```{python}
-	#| echo: true
+```{python}
+#| echo: true
 
-	import numpy as np
-	np.mean([1, 2, 3])
-	```
+import numpy as np
+np.mean([1, 2, 3])
 ```
 
-### **Troubleshooting**
+## **Troubleshooting**
 
 常见问题及解决方法：
 
@@ -134,7 +128,7 @@ QMD (Quarto Markdown) 文件是 Quarto 的核心，支持以下特点：
 - 渲染速度慢：
   - 可分块调试，或仅渲染部分章节测试
 
-### **FAQ**
+## **FAQ**
 
 **Q：Quarto 是否支持多语言混用？**  
 A：支持，可在同一个 QMD 中混合 Python、R、SAS、Stata 等。
@@ -145,23 +139,22 @@ A：可以，但需确保本地已安装相应软件，并在环境变量中配�
 **Q：如何自定义输出格式？**  
 A：通过 YAML 中的 `format` 设置，例如 `format: pdf` 或自定义模板。
 
-## **Advanced**
+# **Advanced**
 
-### **SAS Integration**
+## **SAS Integration**
 
 在 Quarto 中，可通过 `{sas}` chunk 执行 SAS 代码。常见步骤：
 
-- 确认本机已安装 SAS
-- 在 YAML 中指定 engine，如：
+* 确认本机已安装 SAS
+* 在 YAML 中指定 engine，如：
 
 ```yml
-  engine:
-    sas:
-      command: "sas"
+engine:
+sas:
+    command: "sas"
 ```
 
-- 编写代码块：
-
+* 编写代码块：
 
 ```{python}
 %%SAS
@@ -171,8 +164,7 @@ run;
 
 输出通常以文本形式嵌入 HTML。
 
-
-### **R Integration**
+## **R Integration**
 
 R 是 Quarto 的核心语言之一：
 
@@ -182,41 +174,36 @@ R 是 Quarto 的核心语言之一：
 
 例如：
 
-```markdown
-	```{r}
-	summary(cars)
-	```
+```r
+summary(cars)
 ```
 
 R chunk 可与 Python、SAS 等混合。
 
-### **Stata Integration**
+## **Stata Integration**
 
 Stata 在 Quarto 中的支持流程：
 
-- 安装 Stata 并配置环境变量
-- 在 YAML 中添加 engine 配置
-- 写 Stata chunk，如：
+* 安装 Stata 并配置环境变量
+* 在 YAML 中添加 engine 配置
+* 写 Stata chunk，如：
 
-```markdown
-	```{Python}
-	%%stata
-	sysuse auto
-	summarize
-	```
+```python
+%%stata
+sysuse auto
+summarize
 ```
 
 输出结果将内嵌在生成的文档中。
 
-
-### **Custom Themes**
+## **Custom Themes**
 
 Quarto 支持自定义主题，可修改以下元素：
 
-- 字体、颜色、字号
-- 页眉页脚
-- 代码高亮风格
-- 封面、Logo
+* 字体、颜色、字号
+* 页眉页脚
+* 代码高亮风格
+* 封面、Logo
 
 可通过 `theme` 参数或自定义 CSS 文件实现：
 
@@ -234,14 +221,13 @@ format:
     css: styles.css
 ```
 
+# **Development**
 
-## **Development**
-
-### **Repo Structure**
+## **Repo Structure**
 
 若计划将 Quarto 项目托管于 GitHub，常用结构如下：
 
-```
+```r
 myproject/
 ├── _quarto.yml
 ├── index.qmd
@@ -256,8 +242,7 @@ myproject/
 * `.qmd` 文件：各章节或页面
 * `.github/`：GitHub Actions 流程配置
 
-
-### **Contribution Guide**
+## **Contribution Guide**
 
 若是多人合作：
 
@@ -268,7 +253,7 @@ myproject/
   * PR 模板
 * 确保格式统一，可在 repo 中配置 `.editorconfig` 或格式化工具
 
-### **Release Process**
+## **Release Process**
 
 典型流程：
 
@@ -279,8 +264,7 @@ myproject/
 5. 推送至 GitHub
 6. 若托管 GitHub Pages，可自动部署
 
-
-### **Changelog**
+## **Changelog**
 
 可维护 `CHANGELOG.md` 记录版本历史。例如：
 
